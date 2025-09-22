@@ -1,119 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vetri Technology Portfolio</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Responsive Photo Gallery</title>
   <style>
-    .portfolio-card {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    :root{
+      --gap: 16px;
+      --bg: #f7f7f8;
+      --card-bg: #ffffff;
+      --accent: #0066cc;
+      --radius: 12px;
     }
-    .portfolio-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      color:#111;
+      padding:24px;
     }
-    .filter-btns {
-      margin-bottom: 30px;
-      justify-content: center;
+
+    h1{margin:0 0 16px 0;font-size:1.25rem}
+
+    /* Gallery grid */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:var(--gap);
+      align-items:start;
     }
-    .card-img-top {
-      height: 180px;
-      object-fit: cover;
+
+    /* Responsive breakpoints */
+    @media (max-width:900px){
+      .gallery{grid-template-columns:repeat(2,1fr)}
     }
-    .hidden {
-      display: none !important;
+    @media (max-width:520px){
+      .gallery{grid-template-columns:1fr}
+    }
+
+    figure{
+      margin:0;
+      background:var(--card-bg);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:0 2px 8px rgba(0,0,0,0.06);
+      transition:transform .18s ease, box-shadow .18s ease;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* Hover / focus highlight */
+    figure:hover, figure:focus-within{
+      transform:translateY(-6px) scale(1.01);
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .thumb{
+      display:block;
+      width:100%;
+      height:0;
+      padding-bottom:66.666%; /* 3:2 aspect ratio */
+      background-size:cover;
+      background-position:center center;
+    }
+
+    figcaption{
+      padding:12px 14px;
+      font-size:0.95rem;
+      border-top:1px solid rgba(0,0,0,0.04);
+    }
+
+    
+
+    a.fullview{
+      text-decoration:none;
+      color:inherit;
+      display:block;
     }
   </style>
 </head>
 <body>
-  <div class="container py-5">
-    <h2 class="text-center mb-4">Vetri Technology Institute – Portfolio</h2>
+  <h1>Responsive Photo Gallery</h1>
+  <p style="margin:0 0 18px 0;color:#444">Click any image to open in full size.</p>
 
-    <!-- Filter Buttons -->
-    <div class="btn-group filter-btns" role="group">
-      <button type="button" class="btn btn-outline-primary active" data-filter="all">All</button>
-      <button type="button" class="btn btn-outline-primary" data-filter="web">Web Development</button>
-      <button type="button" class="btn btn-outline-primary" data-filter="training">Training Events</button>
-      <button type="button" class="btn btn-outline-primary" data-filter="projects">Student Projects</button>
-    </div>
+  <section class="gallery" aria-label="Photo gallery">
 
-    <!-- Portfolio Grid -->
-    <div class="row g-4">
-      <!-- Card 1 -->
-      <div class="col-md-4 portfolio-card" data-category="web">
-        <div class="card">
-          <img src="images/vetriTechnology image.jpg" class="card-img-top" alt="Website Launch">
-          <div class="card-body">
-            <h5 class="card-title">Official Website Launch</h5>
-            <p class="card-text">Responsive site built by VTS interns using Bootstrap and JS.</p>
-          </div>
-        </div>
-      </div>
+    <figure>
+      <a class="fullview" href="https://picsum.photos/id/1018/1600/1000" target="_blank">
+        <div class="thumb" style="background-image:url('https://picsum.photos/id/1018/800/533')" aria-hidden="true"></div>
+        <figcaption>
+          Mountain lake at sunrise
+          </figcaption>
+      </a>
+    </figure>
 
-      <!-- Card 2 -->
-      <div class="col-md-4 portfolio-card" data-category="training">
-        <div class="card">
-          <img src="images/Mobile_App_development_image.png" class="card-img-top" alt="AI Workshop">
-          <div class="card-body">
-            <h5 class="card-title">AI & Python Workshop</h5>
-            <p class="card-text">One-day hands-on session for college students in Tenkasi.</p>
-          </div>
-        </div>
-      </div>
+    <figure>
+      <a class="fullview" href="https://picsum.photos/id/1025/1600/1000" target="_blank">
+        <div class="thumb" style="background-image:url('https://picsum.photos/id/1025/800/533')" aria-hidden="true"></div>
+        <figcaption>
+          Majestic elephant on the savannah
+          </figcaption>
+      </a>
+    </figure>
 
-      <!-- Card 3 -->
-      <div class="col-md-4 portfolio-card" data-category="projects">
-        <div class="card">
-          <img src="images/student job.png" class="card-img-top" alt="Student Project">
-          <div class="card-body">
-            <h5 class="card-title">Internship Showcase</h5>
-            <p class="card-text">Final-year students present full-stack web apps built at VTS.</p>
-          </div>
-        </div>
-      </div>
+    <figure>
+      <a class="fullview" href="https://picsum.photos/id/1043/1600/1000" target="_blank">
+        <div class="thumb" style="background-image:url('https://picsum.photos/id/1043/800/533')" aria-hidden="true"></div>
+        <figcaption>
+          Coastal cliffs and waves
+          
+        </figcaption>
+      </a>
+    </figure>
 
-      <!-- Card 4 -->
-      <div class="col-md-4 portfolio-card" data-category="training">
-        <div class="card">
-          <img src="images/job image.jpeg" class="card-img-top" alt="Job Fair">
-          <div class="card-body">
-            <h5 class="card-title">Government Job Fair</h5>
-            <p class="card-text">VTS participated in the Tamil Nadu tech hiring initiative.</p>
-          </div>
-        </div>
-      </div>
+    <figure>
+      <a class="fullview" href="https://picsum.photos/id/106/1600/1000" target="_blank">
+        <div class="thumb" style="background-image:url('https://picsum.photos/id/106/800/533')" aria-hidden="true"></div>
+        <figcaption>
+          Sunlit city rooftop
+          
+        </figcaption>
+      </a>
+    </figure>
 
-      <!-- Card 5 -->
-      <div class="col-md-4 portfolio-card" data-category="web">
-        <div class="card">
-          <img src="images/intern dashboard.webp" class="card-img-top" alt="Intern Dashboard">
-          <div class="card-body">
-            <h5 class="card-title">Intern Dashboard</h5>
-            <p class="card-text">Live dashboard for tracking student progress and reviews.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    <figure>
+      <a class="fullview" href="https://picsum.photos/id/1074/1600/1000" target="_blank">
+        <div class="thumb" style="background-image:url('https://picsum.photos/id/1074/800/533')" aria-hidden="true"></div>
+        <figcaption>
+          Forest pathway in autumn
+          
+        </figcaption>
+      </a>
+    </figure>
 
-  <!-- Bootstrap JS + Filter Script -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    const filterButtons = document.querySelectorAll('[data-filter]');
-    const cards = document.querySelectorAll('.portfolio-card');
-    filterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-    document.querySelector('.filter-btns .active').classList.remove('active');
-    btn.classList.add('active');
-    const filter = btn.getAttribute('data-filter');
+    <figure>
+      <a class="fullview" href="https://picsum.photos/id/1080/1600/1000" target="_blank">
+        <div class="thumb" style="background-image:url('https://picsum.photos/id/1080/800/533')" aria-hidden="true"></div>
+        <figcaption>
+          Close-up portrait with soft light
+         
+        </figcaption>
+      </a>
+    </figure>
 
-        cards.forEach(card => {
-          const category = card.getAttribute('data-category');
-          card.classList.toggle('hidden', filter !== 'all' && category !== filter);
-        });
-      });
-    });
-  </script>
+  </section>
 </body>
 </html>
